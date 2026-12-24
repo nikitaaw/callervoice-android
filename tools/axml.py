@@ -227,7 +227,7 @@ def build(root):
 
 def manifest():
     return El("manifest", [(None, "package", "com.example.callervoice"),
-                           ("versionCode", 1), ("versionName", "1.0")], [
+                           ("versionCode", 2), ("versionName", "1.1")], [
         El("uses-sdk", [("minSdkVersion", 26), ("targetSdkVersion", 34)]),
         El("uses-permission", [("name", "android.permission.READ_PHONE_STATE")]),
         El("uses-permission", [("name", "android.permission.READ_CONTACTS")]),
@@ -269,7 +269,7 @@ def manifest():
             El("service", [
                 ("name", ".CallerScreeningService"),
                 ("exported", True),
-                ("permission", "android.permission.BIND_CALL_SCREENING_SERVICE"),
+                ("permission", "android.permission.BIND_SCREENING_SERVICE"),
             ], [
                 El("intent-filter", [], [
                     El("action", [("name", "android.telecom.CallScreeningService")]),

@@ -2,7 +2,7 @@
 
 Android-приложение `com.example.callervoice`, которое голосом произносит имя или номер входящего звонящего.
 
-**APK:** [`dist/callervoice.apk`](dist/callervoice.apk) · версия 1.0 · minSdk 26 · targetSdk 34
+**APK:** [`dist/callervoice.apk`](dist/callervoice.apk) · версия 1.1 · minSdk 26 · targetSdk 34
 
 <img src="dist/icon.png" width="120" alt="иконка CallerVoice">
 
