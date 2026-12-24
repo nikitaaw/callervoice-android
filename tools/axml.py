@@ -227,7 +227,7 @@ def build(root):
 
 def manifest():
     return El("manifest", [(None, "package", "com.example.callervoice"),
-                           ("versionCode", 2), ("versionName", "1.1")], [
+                           ("versionCode", 3), ("versionName", "1.2")], [
         El("uses-sdk", [("minSdkVersion", 26), ("targetSdkVersion", 34)]),
         El("uses-permission", [("name", "android.permission.READ_PHONE_STATE")]),
         El("uses-permission", [("name", "android.permission.READ_CONTACTS")]),

@@ -41,8 +41,16 @@ public final class CallEventHandler {
 
         String display = CallerStore.displayNumber(rawNumber);
         String contactName = ContactResolver.lookupName(app, display);
-        CallerEntry entry = CallerStore.recordIncoming(app, rawNumber, contactName, now);
-        String phrase = entry.spokenPhrase();
+        String phrase;
+        if (contactName == null || contactName.trim().isEmpty()) {
+            // Not in contacts: announce "Неизвестный абонент, номер ...",
+            // but do not add unknown numbers to the recent 10 list.
+            CallerEntry unknown = new CallerEntry(key, display, "", "", now);
+            phrase = unknown.spokenPhrase();
+        } else {
+            CallerEntry entry = CallerStore.recordIncoming(app, rawNumber, contactName, now);
+            phrase = entry.spokenPhrase();
+        }
 
         SpeechEngine.get(app).speak(phrase);
         prefs.edit()

@@ -314,7 +314,8 @@ public class MainActivity extends Activity {
         card.addView(label);
 
         TextView hint = Ui.text(this,
-                "Нажмите «Изменить», чтобы задать своё произношение, или «▶», чтобы проверить звучание.",
+                "Сохраняются только позвонившие из контактов. Нажмите «Изменить», чтобы задать "
+                        + "своё произношение, или «▶», чтобы проверить звучание.",
                 10, p.muted);
         hint.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 8));
         card.addView(hint);
@@ -373,7 +374,8 @@ public class MainActivity extends Activity {
         List<CallerEntry> list = CallerStore.getRecent(this);
         if (list.isEmpty()) {
             TextView empty = Ui.text(this,
-                    "Пока нет входящих звонков. После первого звонка здесь появится имя и номер.",
+                    "Пока нет звонков от контактов. Здесь сохраняются последние 10 позвонивших "
+                            + "только из ваших контактов.",
                     12, p.muted);
             empty.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 4));
             callersBox.addView(empty);
