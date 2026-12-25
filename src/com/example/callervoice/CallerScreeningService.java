@@ -1,6 +1,7 @@
 package com.example.callervoice;
 
 import android.net.Uri;
+import android.os.Build;
 import android.telecom.Call;
 import android.telecom.CallScreeningService;
 
@@ -14,6 +15,7 @@ public class CallerScreeningService extends CallScreeningService {
     @Override
     public void onScreenCall(Call.Details details) {
         String number = null;
+        int direction = -1;
         try {
             if (details != null) {
                 Uri handle = details.getHandle();
@@ -23,18 +25,25 @@ public class CallerScreeningService extends CallScreeningService {
                         number = ssp.trim();
                     }
                 }
+                if (Build.VERSION.SDK_INT >= 29) {
+                    direction = details.getCallDirection();
+                }
             }
         } catch (Throwable ignored) {
         }
 
         try {
-            // Allow the call normally; CallerVoice only announces who is calling.
+            // Allow incoming calls normally; CallerVoice only announces them.
             respondToCall(details, new CallResponse.Builder().build());
         } catch (Throwable ignored) {
         }
 
         try {
-            CallEventHandler.handleIncoming(getApplicationContext(), number);
+            if (direction == Call.Details.DIRECTION_OUTGOING) {
+                CallEventHandler.handleOutgoing(getApplicationContext(), number);
+            } else {
+                CallEventHandler.handleIncoming(getApplicationContext(), number);
+            }
         } catch (Throwable ignored) {
         }
     }

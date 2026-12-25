@@ -213,6 +213,41 @@ public class MainActivity extends Activity {
         rlp.topMargin = Ui.dp(this, 10);
         card.addView(row, rlp);
 
+        View outDivider = new View(this);
+        outDivider.setBackgroundColor(p.border);
+        LinearLayout.LayoutParams odlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 1));
+        odlp.topMargin = Ui.dp(this, 12);
+        card.addView(outDivider, odlp);
+
+        LinearLayout outRow = Ui.row(this);
+        LinearLayout outLabels = Ui.col(this);
+        TextView outTitle = Ui.bold(this, "Озвучивать исходящие вызовы", 13, p.fg);
+        TextView outSub = Ui.text(this,
+                "Произносить номер набираемого абонента. По умолчанию выключено.",
+                11, p.muted);
+        outSub.setPadding(0, Ui.dp(this, 2), 0, 0);
+        outLabels.addView(outTitle);
+        outLabels.addView(outSub);
+
+        Switch outgoingSwitch = new Switch(this);
+        outgoingSwitch.setChecked(prefs.getBoolean(Prefs.SPEAK_OUTGOING, false));
+        outgoingSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                prefs.edit().putBoolean(Prefs.SPEAK_OUTGOING, isChecked).apply();
+            }
+        });
+        LinearLayout.LayoutParams olp = new LinearLayout.LayoutParams(0,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        olp.rightMargin = Ui.dp(this, 10);
+        outRow.addView(outLabels, olp);
+        outRow.addView(outgoingSwitch);
+        LinearLayout.LayoutParams orlp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        orlp.topMargin = Ui.dp(this, 12);
+        card.addView(outRow, orlp);
+
         monitorStateView = Ui.text(this, "", 11, p.green);
         LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
